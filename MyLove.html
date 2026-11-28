@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyLove ❤️</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd6e7, #ffb3c6, #ff8fab);
+            min-height: 100vh;
+            color: #5a0a2a;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 30px 20px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 10px; }
+        h2 { margin-bottom: 15px; }
+        .subtitle { font-size: 1.1rem; margin-bottom: 25px; }
+
+        .card {
+            background: rgba(255, 255, 255, 0.75);
+            border-radius: 20px;
+            padding: 25px;
+            margin: 25px 0;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        .timer {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .timer div {
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px;
+            min-width: 75px;
+        }
+
+        .timer span {
+            display: block;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #e0245e;
+        }
+
+        .timer small { font-size: 0.85rem; }
+
+        #letter {
+            white-space: pre-line;
+            text-align: left;
+            line-height: 1.6;
+            min-height: 160px;
+            font-size: 1.05rem;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 12px;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .gallery img:hover { transform: scale(1.05); }
+
+        button {
+            background: #e0245e;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(224, 36, 94, 0.4);
+            transition: transform 0.2s;
+        }
+
+        button:hover { transform: scale(1.05); }
+
+        #surpriseText {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            min-height: 30px;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -40px;
+            pointer-events: none;
+            animation-name: rise;
+            animation-timing-function: linear;
+            animation-fill-mode: forwards;
+            z-index: 0;
+        }
+
+        @keyframes rise {
+            to {
+                transform: translateY(-110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        #lightbox {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+        }
+
+        #lightbox.open { display: flex; }
+
+        #lightbox img {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 15px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>С 3 месяцами, <span id="name"></span>! 💕</h1>
+    <p class="subtitle"></p> <!--добавить чет надо-->
+
+    <div class="card">
+        <p>Мы вместе уже:</p>
+        <div class="timer">
+            <div><span id="days">0</span><small>дней</small></div>
+            <div><span id="hours">0</span><small>часов</small></div>
+            <div><span id="minutes">0</span><small>минут</small></div>
+            <div><span id="seconds">0</span><small>секунд</small></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div id="letter"></div>
+    </div>
+
+    <div class="card">
+        <h2>А это мы 📸</h2>
+        <div class="gallery">
+            <img src="photos/1.jpg" alt="Фото 1">
+            <img src="photos/2.jpg" alt="Фото 2">
+            <img src="photos/3.jpg" alt="Фото 3">
+			<img src="photos/4.jpg" alt="Фото 4">
+			<img src="photos/5.jpg" alt="Фото 5">
+			<img src="photos/6.jpg" alt="Фото 6">
+			<img src="photos/7.jpg" alt="Фото 7">
+			<img src="photos/8.jpg" alt="Фото 8">
+			<img src="photos/9.jpg" alt="Фото 9">
+			<img src="photos/10.jpg" alt="Фото 10">
+			<img src="photos/11.jpg" alt="Фото 11">
+			<img src="photos/12.jpg" alt="Фото 12">
+			<img src="photos/13.jpg" alt="Фото 13">
+			<img src="photos/14.jpg" alt="Фото 14">
+			<img src="photos/15.jpg" alt="Фото 15">
+			<img src="photos/16.jpg" alt="Фото 16">
+			<img src="photos/17.jpg" alt="Фото 17">
+			<img src="photos/18.jpg" alt="Фото 18">
+			<img src="photos/19.jpg" alt="Фото 19">
+			<img src="photos/20.jpg" alt="Фото 20">
+			<img src="photos/21.jpg" alt="Фото 21">
+			<img src="photos/22.jpg" alt="Фото 22">
+			<img src="photos/23.jpg" alt="Фото 23">
+			<img src="photos/24.jpg" alt="Фото 24">
+			<img src="photos/25.jpg" alt="Фото 25">
+			<img src="photos/26.jpg" alt="Фото 26">
+			<img src="photos/27.jpg" alt="Фото 27">
+
+
+        </div>
+    </div>
+
+    <button id="surprise">Нажми на меня</button>
+    <p id="surpriseText"></p>
+</div>
+
+<div id="lightbox"><img id="lightboxImg" src=""></div>
+
+<script>
+    const CONFIG = {
+        name: "мой любимый Даник",
+        startDate: "2026-09-01",  
+        letter: `Привет, любимый!
+
+Мне даже не верится, что мы с тобой уже аж 3 месяца!!! 
+Я очень счастлива быть именно твоей девушкой.
+Ты всегда поднимаешь мне настроение, рядом с тобой я чувствую себя спокойно и в полной безопасности.
+В моменты, когда ты не рядом, я все время думаю о тебе и о том, как бы нам поскорее увидеться.
+Ты мне очень дорог, я просто не представляю свою жизнь без тебя. Я тебя очень сильно люблю❤️`,
+        compliments: [
+            "Ты мой любимый тудутуду☺️ ",
+            "Я тебя очень люблю❤️",
+            "Спасибо, что ты есть в моей жизни 🌷",
+            "Хочу всегда быть рядом с тобой💙",
+            "Ты мой крутой парень💪"
+        ]
+    };
+    // ============================================
+
+    // Имя
+    document.getElementById("name").textContent = CONFIG.name;
+
+    // Таймер с момента начала отношений
+    const start = new Date(CONFIG.startDate + "T00:00:00").getTime();
+
+    function updateTimer() {
+        const s = Math.floor((Date.now() - start) / 1000);
+        document.getElementById("days").textContent = Math.floor(s / 86400);
+        document.getElementById("hours").textContent = Math.floor((s % 86400) / 3600);
+        document.getElementById("minutes").textContent = Math.floor((s % 3600) / 60);
+        document.getElementById("seconds").textContent = s % 60;
+    }
+    updateTimer();
+    setInterval(updateTimer, 1000);
+
+    // Печатающийся текст письма
+    const letterEl = document.getElementById("letter");
+    const chars = Array.from(CONFIG.letter); // корректно работает с эмодзи
+    let pos = 0;
+
+    function typeLetter() {
+        if (pos < chars.length) {
+            letterEl.textContent += chars[pos];
+            pos++;
+            setTimeout(typeLetter, 35);
+        }
+    }
+    typeLetter();
+
+    // Падающие сердечки
+    const symbols = ["❤️", "💖", "💕", "💗", "💓"];
+
+    function makeHeart() {
+        const h = document.createElement("div");
+        const duration = 4 + Math.random() * 4;
+
+        h.className = "heart";
+        h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.fontSize = (14 + Math.random() * 20) + "px";
+        h.style.animationDuration = duration + "s";
+
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), duration * 1000);
+    }
+
+    setInterval(makeHeart, 500);
+
+    // Кнопка-сюрприз
+    document.getElementById("surprise").addEventListener("click", () => {
+        const list = CONFIG.compliments;
+        const random = list[Math.floor(Math.random() * list.length)];
+        document.getElementById("surpriseText").textContent = random;
+
+        for (let i = 0; i < 20; i++) {
+            setTimeout(makeHeart, i * 80);
+        }
+    });
+
+    // Просмотр фото на весь экран
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    document.querySelectorAll(".gallery img").forEach(img => {
+        img.addEventListener("click", () => {
+            lightboxImg.src = img.src;
+            lightbox.classList.add("open");
+        });
+    });
+
+    lightbox.addEventListener("click", () => {
+        lightbox.classList.remove("open");
+    });
+</script>
+
+</body>
+</html>
